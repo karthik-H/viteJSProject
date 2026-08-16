@@ -1,129 +1,87 @@
-/**
- * mock-data.js
- *
- * Static mock data used by the mock server to respond to API requests
- * during Playwright test runs. Mirrors the in-memory store shape used
- * by the real Express backend (backend/server.js).
- */
+export const authUser = {
+  id: "user-1",
+  username: "johndoe",
+  email: "john@example.com",
+  fullName: "John Doe",
+  phone: "+1 (555) 000-0000",
+  organization: "Acme Corp",
+};
 
-export const mockUsers = [
-  {
-    id: "user_alice001",
-    username: "alice",
-    email: "alice@example.com",
-    password: "password123",
-    fullName: "Alice Johnson",
-    phone: "+1 (555) 100-0001",
-    organization: "Acme Corp",
-  },
-  {
-    id: "user_bob002",
-    username: "bob",
-    email: "bob@example.com",
-    password: "secret456",
-    fullName: "Bob Smith",
-    phone: "+1 (555) 100-0002",
-    organization: "Beta LLC",
-  },
-];
+export const authSession = {
+  user: authUser,
+  token: "mock-valid-token",
+};
 
-// Today's date as YYYY-MM-DD
-const today = new Date().toISOString().split("T")[0];
-// A date 30 days from now
-const futureDate = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)
-  .toISOString()
-  .split("T")[0];
-// A date 60 days from now
-const laterDate = new Date(Date.now() + 60 * 24 * 60 * 60 * 1000)
-  .toISOString()
-  .split("T")[0];
+export const emptyEvents = [];
 
-export const mockEvents = [
-  {
-    id: "event_conf2026",
-    title: "Tech Conference 2026",
-    description: "Annual technology conference covering AI, cloud, and DevOps.",
-    startDate: today,
-    endDate: futureDate,
-    location: "Convention Center, San Francisco, CA",
-    registrationCount: 2,
-  },
-  {
-    id: "event_workshop2026",
-    title: "React Workshop",
-    description: "Hands-on workshop on React 19 and modern frontend patterns.",
-    startDate: futureDate,
-    endDate: laterDate,
-    location: "Online",
-    registrationCount: 0,
-  },
-];
+export const annualConferenceEvent = {
+  id: "event-annual-conference-1",
+  title: "Annual Conference",
+  description: "",
+  startDate: "2024-06-10",
+  endDate: "2024-06-12",
+  location: "Convention Center",
+  registrationCount: 0,
+};
 
-export const mockRegistrations = [
-  {
-    id: "reg_001",
-    eventId: "event_conf2026",
-    name: "Carol Davis",
-    email: "carol@example.com",
-    phone: "+1 (555) 200-0001",
-    registeredAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
-  },
-  {
-    id: "reg_002",
-    eventId: "event_conf2026",
-    name: "Dave Wilson",
-    email: "dave@example.com",
-    phone: "+1 (555) 200-0002",
-    registeredAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
-  },
-];
+export const annualConferenceWithDescriptionEvent = {
+  id: "event-annual-conference-2",
+  title: "Annual Conference",
+  description: "Annual industry gathering",
+  startDate: "2024-06-10",
+  endDate: "2024-06-12",
+  location: "Convention Center",
+  registrationCount: 0,
+};
 
-/**
- * Returns mock sign-in response for a given email + password.
- * Returns null if credentials do not match any mock user.
- */
-export function getMockSignInResponse(email, password) {
-  const user = mockUsers.find(
-    (u) =>
-      u.email.toLowerCase() === email?.toLowerCase() && u.password === password
-  );
-  if (!user) return null;
+export const eventA = {
+  id: "event-a",
+  title: "Event A",
+  description: "First chronologically",
+  startDate: "2024-05-01",
+  endDate: "2024-05-02",
+  location: "Hall A",
+  registrationCount: 0,
+};
 
-  const { password: _, ...userWithoutPassword } = user;
-  return {
-    user: userWithoutPassword,
-    token: `mock-jwt-token-for-${user.id}`,
-  };
-}
+export const eventB = {
+  id: "event-b",
+  title: "Event B",
+  description: "Last chronologically",
+  startDate: "2024-07-15",
+  endDate: "2024-07-16",
+  location: "Hall B",
+  registrationCount: 0,
+};
 
-/**
- * Returns mock sign-up response for a new user.
- * Returns an error object if username or email already exists.
- */
-export function getMockSignUpResponse({ username, email, password, fullName, phone, organization }) {
-  const exists = mockUsers.find(
-    (u) =>
-      u.email.toLowerCase() === email?.toLowerCase() ||
-      u.username.toLowerCase() === username?.toLowerCase()
-  );
-  if (exists) {
-    return { error: "Username or Email already registered." };
-  }
+export const eventC = {
+  id: "event-c",
+  title: "Event C",
+  description: "Middle chronologically",
+  startDate: "2024-06-10",
+  endDate: "2024-06-11",
+  location: "Hall C",
+  registrationCount: 0,
+};
 
-  const newUser = {
-    id: `user_mock_${Date.now()}`,
-    username,
-    email,
-    password,
-    fullName,
-    phone: phone || "",
-    organization: organization || "",
-  };
-  mockUsers.push(newUser);
+export const sortedEventList = [eventB, eventC, eventA];
 
-  const { password: _, ...userWithoutPassword } = newUser;
-  return {
-    user: userWithoutPassword,
-    token: `mock-jwt-token-for-${newUser.id}`,
-  };
-}
+export const workshopExistingEvent = {
+  id: "event-workshop-1",
+  title: "Workshop",
+  description: "Existing workshop",
+  startDate: "2024-07-10",
+  endDate: "2024-07-11",
+  location: "Room 100",
+  registrationCount: 0,
+};
+
+export const workshopDuplicateEvent = {
+  id: "event-workshop-2",
+  title: "Workshop",
+  description: "Duplicate title allowed",
+  startDate: "2024-07-20",
+  endDate: "2024-07-21",
+  location: "Room 101",
+  registrationCount: 0,
+};
