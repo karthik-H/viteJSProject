@@ -152,14 +152,8 @@ app.post("/api/registrations", (req, res) => {
     return res.status(404).json({ message: "Event not found." });
   }
 
-  // Business Logic: Check if registration date is within the event start and end dates
+  // Business Logic: Check if registration is before the event end date
   const todayStr = new Date().toISOString().split("T")[0];
-
-  if (todayStr < event.startDate) {
-    return res.status(400).json({
-      message: `Registration has not opened yet. Registration opens on ${event.startDate}.`
-    });
-  }
 
   if (todayStr > event.endDate) {
     return res.status(400).json({
