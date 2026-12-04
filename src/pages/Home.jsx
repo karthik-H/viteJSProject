@@ -127,14 +127,7 @@ export default function Home() {
   const getEventRegistrationStatus = (event) => {
     if (!event) return { isOpen: false, status: "Unknown", color: "text-gray-400" };
     const todayStr = new Date().toISOString().split("T")[0];
-    if (todayStr < event.startDate) {
-      return {
-        isOpen: false,
-        status: "Registration Upcoming",
-        color: "text-blue-400 bg-blue-500/10 border-blue-500/20",
-        message: `Registration opens on ${event.startDate}.`
-      };
-    } else if (todayStr > event.endDate) {
+    if (todayStr > event.endDate) {
       return {
         isOpen: false,
         status: "Registration Closed",
